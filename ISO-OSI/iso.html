@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISO-OSI 7-Layer Model Visualization</title>
+    <link rel="stylesheet" href="iso.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ISO-OSI 7-Layer Network Model Visualization</h1>
+            <p>Interactive demonstration of the Open Systems Interconnection reference model</p>
+        </header>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <h3>Configuration</h3>
+                
+                <div class="form-group">
+                    <label>Application Protocol</label>
+                    <select id="messageType">
+                        <option value="http">HTTP - Web Request</option>
+                        <option value="email">SMTP - Email</option>
+                        <option value="file">FTP - File Transfer</option>
+                        <option value="dns">DNS - Name Resolution</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Message Content</label>
+                    <textarea id="messageInput" rows="3">Welcome to the ISO-OSI model demonstration. This message will traverse all seven layers of the network stack.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Source IP Address</label>
+                    <input type="text" id="sourceIP" value="192.168.10.25">
+                </div>
+
+                <div class="form-group">
+                    <label>Destination IP Address</label>
+                    <input type="text" id="destIP" value="198.51.100.42">
+                </div>
+
+                <div class="form-group">
+                    <label>Session Type</label>
+                    <select id="sessionType">
+                        <option value="persistent">Persistent Connection</option>
+                        <option value="temporary">Temporary Session</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Presentation Encoding</label>
+                    <select id="encoding">
+                        <option value="utf8">UTF-8 Text</option>
+                        <option value="ascii">ASCII Text</option>
+                        <option value="json">JSON Format</option>
+                        <option value="xml">XML Format</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Error Simulation</label>
+                    <select id="errorType">
+                        <option value="none">No Errors</option>
+                        <option value="presentation">Encoding Error</option>
+                        <option value="session">Session Timeout</option>
+                        <option value="transport">Segment Loss</option>
+                        <option value="network">Routing Error</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" id="startBtn">Start Transmission</button>
+                <button class="btn btn-secondary" id="resetBtn">Reset</button>
+            </div>
+
+            <div class="visualization-area">
+                <div class="status-bar">
+                    <div class="status-item">
+                        <span class="status-label">Current Layer:</span>
+                        <span class="status-value" id="statusText">Ready</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Progress:</span>
+                        <span class="status-value" id="progressPercent">0%</span>
+                    </div>
+                    <div class="status-item">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressBar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="transmission-view">
+                    <div class="side-container" id="senderSide">
+                        <div class="side-header">SENDER SIDE</div>
+                        
+                        <div class="layer-box" id="sender-layer7">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 7: Application</span>
+                                <span class="layer-protocol">HTTP/FTP/SMTP</span>
+                            </div>
+                            <div class="layer-content" id="sender-app-content">
+                                <p>User interface and application services</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="sender-layer6">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 6: Presentation</span>
+                                <span class="layer-protocol">Encoding/Encryption</span>
+                            </div>
+                            <div class="layer-content" id="sender-presentation-content">
+                                <p>Data translation and encryption</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="sender-layer5">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 5: Session</span>
+                                <span class="layer-protocol">Session Control</span>
+                            </div>
+                            <div class="layer-content" id="sender-session-content">
+                                <p>Session establishment and management</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="sender-layer4">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 4: Transport</span>
+                                <span class="layer-protocol">TCP/UDP</span>
+                            </div>
+                            <div class="layer-content" id="sender-transport-content">
+                                <p>Reliable end-to-end delivery</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="sender-layer3">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 3: Network</span>
+                                <span class="layer-protocol">IP</span>
+                            </div>
+                            <div class="layer-content" id="sender-network-content">
+                                <p>Logical addressing and routing</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="sender-layer2">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 2: Data Link</span>
+                                <span class="layer-protocol">Ethernet/MAC</span>
+                            </div>
+                            <div class="layer-content" id="sender-datalink-content">
+                                <p>Physical addressing and framing</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="sender-layer1">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 1: Physical</span>
+                                <span class="layer-protocol">Binary Signals</span>
+                            </div>
+                            <div class="layer-content" id="sender-physical-content">
+                                <p>Electrical signal transmission</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="middle-flow">
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-label" id="flowLabel">NETWORK</div>
+                        <div class="flow-arrow">→</div>
+                    </div>
+
+                    <div class="side-container" id="receiverSide">
+                        <div class="side-header">RECEIVER SIDE</div>
+                        
+                        <div class="layer-box" id="receiver-layer1">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 1: Physical</span>
+                                <span class="layer-protocol">Binary Signals</span>
+                            </div>
+                            <div class="layer-content" id="receiver-physical-content">
+                                <p>Awaiting signal reception</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="receiver-layer2">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 2: Data Link</span>
+                                <span class="layer-protocol">Ethernet/MAC</span>
+                            </div>
+                            <div class="layer-content" id="receiver-datalink-content">
+                                <p>Frame validation pending</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="receiver-layer3">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 3: Network</span>
+                                <span class="layer-protocol">IP</span>
+                            </div>
+                            <div class="layer-content" id="receiver-network-content">
+                                <p>Routing and addressing</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="receiver-layer4">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 4: Transport</span>
+                                <span class="layer-protocol">TCP/UDP</span>
+                            </div>
+                            <div class="layer-content" id="receiver-transport-content">
+                                <p>Segment reassembly</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="receiver-layer5">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 5: Session</span>
+                                <span class="layer-protocol">Session Control</span>
+                            </div>
+                            <div class="layer-content" id="receiver-session-content">
+                                <p>Session management</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="receiver-layer6">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 6: Presentation</span>
+                                <span class="layer-protocol">Decoding/Decryption</span>
+                            </div>
+                            <div class="layer-content" id="receiver-presentation-content">
+                                <p>Data translation and decryption</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="receiver-layer7">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 7: Application</span>
+                                <span class="layer-protocol">HTTP/FTP/SMTP</span>
+                            </div>
+                            <div class="layer-content" id="receiver-app-content">
+                                <p>Awaiting message delivery</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="log-section">
+            <h3>Transmission Log</h3>
+            <div id="logContainer"></div>
+        </div>
+    </div>
+
+    <script src="iso.js"></script>
+</body>
+</html>

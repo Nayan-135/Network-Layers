@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCP/IP Protocol Stack Visualization</title>
+    <link rel="stylesheet" href="tcp.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TCP/IP Protocol Stack Visualization</h1>
+            <p>Interactive demonstration of complete end-to-end network transmission with detailed protocol analysis</p>
+        </header>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <h3>Configuration</h3>
+                
+                <div class="form-group">
+                    <label>Application Protocol</label>
+                    <select id="messageType">
+                        <option value="http">HTTP - Web Request</option>
+                        <option value="email">SMTP - Email</option>
+                        <option value="file">FTP - File Transfer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Message Content</label>
+                    <textarea id="messageInput" rows="3">This is a sample message demonstrating the complete TCP/IP protocol stack with detailed processing at each layer.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Maximum Segment Size (MSS)</label>
+                    <input type="number" id="mssInput" value="1460" min="500" max="9000">
+                    <small>Default: 1460 bytes (MTU 1500 - 40 bytes headers)</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Source IP Address</label>
+                    <input type="text" id="sourceIP" value="192.168.1.100">
+                </div>
+
+                <div class="form-group">
+                    <label>Destination IP Address</label>
+                    <input type="text" id="destIP" value="203.0.113.50">
+                </div>
+
+                <div class="form-group">
+                    <label>Network Error Simulation</label>
+                    <select id="errorType">
+                        <option value="none">No Errors</option>
+                        <option value="corruption">Data Corruption (CRC Error)</option>
+                        <option value="loss">Packet Loss</option>
+                        <option value="delay">Network Delay (Out-of-Order)</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" id="startBtn">Start Transmission</button>
+                <button class="btn btn-secondary" id="resetBtn">Reset Simulation</button>
+            </div>
+
+            <div class="visualization-area">
+                <div class="status-bar">
+                    <div class="status-item">
+                        <span class="status-label">Current Phase:</span>
+                        <span class="status-value" id="statusText">Ready</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Segments:</span>
+                        <span class="status-value" id="segmentCount">0</span>
+                    </div>
+                    <div class="status-item">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressBar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="transmission-view">
+                    <div class="side-container" id="senderSide">
+                        <div class="side-header">SENDER SIDE</div>
+                        
+                        <div class="layer-box" id="sender-layer5">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 5: Application</span>
+                                <span class="layer-protocol">HTTP/SMTP/FTP</span>
+                            </div>
+                            <div class="layer-content" id="sender-app-content">
+                                <p>Preparing application data for transmission</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="sender-layer4">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 4: Transport</span>
+                                <span class="layer-protocol">TCP</span>
+                            </div>
+                            <div class="layer-content" id="sender-transport-content">
+                                <p>Establishing reliable connection and segmenting data</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="sender-layer3">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 3: Network</span>
+                                <span class="layer-protocol">IP</span>
+                            </div>
+                            <div class="layer-content" id="sender-network-content">
+                                <p>Adding logical addressing and routing information</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="sender-layer2">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 2: Data Link</span>
+                                <span class="layer-protocol">Ethernet</span>
+                            </div>
+                            <div class="layer-content" id="sender-datalink-content">
+                                <p>Adding physical addressing and error detection</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="sender-layer1">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 1: Physical</span>
+                                <span class="layer-protocol">Bits</span>
+                            </div>
+                            <div class="layer-content" id="sender-physical-content">
+                                <p>Converting to binary signals for transmission</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="middle-flow">
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-label" id="flowLabel">NETWORK</div>
+                        <div class="flow-arrow">→</div>
+                    </div>
+
+                    <div class="side-container" id="receiverSide">
+                        <div class="side-header">RECEIVER SIDE</div>
+                        
+                        <div class="layer-box" id="receiver-layer1">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 1: Physical</span>
+                                <span class="layer-protocol">Bits</span>
+                            </div>
+                            <div class="layer-content" id="receiver-physical-content">
+                                <p>Awaiting binary signal reception</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="receiver-layer2">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 2: Data Link</span>
+                                <span class="layer-protocol">Ethernet</span>
+                            </div>
+                            <div class="layer-content" id="receiver-datalink-content">
+                                <p>Frame validation and error detection</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="receiver-layer3">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 3: Network</span>
+                                <span class="layer-protocol">IP</span>
+                            </div>
+                            <div class="layer-content" id="receiver-network-content">
+                                <p>IP address verification and routing</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="receiver-layer4">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 4: Transport</span>
+                                <span class="layer-protocol">TCP</span>
+                            </div>
+                            <div class="layer-content" id="receiver-transport-content">
+                                <p>Segment reassembly and reliability checks</p>
+                            </div>
+                        </div>
+
+                        <div class="layer-box" id="receiver-layer5">
+                            <div class="layer-header">
+                                <span class="layer-title">Layer 5: Application</span>
+                                <span class="layer-protocol">HTTP/SMTP/FTP</span>
+                            </div>
+                            <div class="layer-content" id="receiver-app-content">
+                                <p>Awaiting complete message delivery</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="log-section">
+            <h3>Detailed Transmission Log</h3>
+            <div id="logContainer"></div>
+        </div>
+    </div>
+
+    <script src="tcp.js"></script>
+</body>
+</html>
